@@ -1,0 +1,16 @@
+[Unit]
+Description=Wazuh MSP HTTPS listener
+After=network-online.target wazuh-msp.service
+Wants=network-online.target wazuh-msp.service
+[Service]
+ExecStart=/usr/bin/stunnel4 /etc/wazuh-msp/https.conf
+LoadCredential=cert:/etc/wazuh-dashboard/certs/dashboard.pem
+LoadCredential=key:/etc/wazuh-dashboard/certs/dashboard-key.pem
+DynamicUser=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+Restart=on-failure
+[Install]
+WantedBy=multi-user.target

@@ -70,9 +70,13 @@ def reaper():
 
 @app.before_request
 def origin():
-    if request.host not in (f"127.0.0.1:{PORT}", f"localhost:{PORT}"):
-        raise Problem("Откройте панель через локальный SSH-туннель.", 403)
-    if request.method == "POST" and (request.headers.get("Origin") != "http://"+request.host
+    if request.host in (f"127.0.0.1:{PORT}", f"localhost:{PORT}"):
+        scheme = "http"
+    elif request.host == os.environ.get("MSP_HTTPS_HOST"):
+        scheme = "https"
+    else:
+        raise Problem("Неизвестный адрес панели.", 403)
+    if request.method == "POST" and (request.headers.get("Origin") != f"{scheme}://{request.host}"
             or not request.is_json or request.headers.get("X-MSP") != "1"):
         raise Problem("Запрос отклонён. Откройте панель заново.", 403)
 

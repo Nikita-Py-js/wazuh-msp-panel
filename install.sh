@@ -23,3 +23,4 @@ sleep 2
 systemctl is-active wazuh-msp
 curl --fail -sS -o /dev/null http://127.0.0.1:18765/
 bash dashboard/install-directory.sh
+bash enable-https.sh
