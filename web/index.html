@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wazuh · Управление доступом</title><link rel="icon" href="/logo.svg"><link rel="stylesheet" href="/panel.css"><script defer src="/panel.js"></script></head>
+<body>
+<main id="auth">
+ <section class="intro">
+  <div class="brand"><img src="/logo.svg" alt="">Wazuh <span>MSP</span></div>
+  <div class="cover"><h1>Инциденты<br>и доступ</h1>
+   <p>Проверяйте важные события и уязвимости своих клиентов.</p></div>
+  <svg class="routing" viewBox="0 0 500 155" fill="none" aria-hidden="true">
+   <g stroke="#447388" stroke-width="1.5"><path d="M10 22h108q25 0 44 18l85 77q17 16 41 16h180M10 133h112q20 0 37-14l89-81q17-16 41-16h179M10 77h458"/></g>
+   <path d="M10 22h108q25 0 44 18l85 77q17 16 41 16h180M10 22h458" stroke="#48d6bb" stroke-width="2.5"/>
+   <g fill="#10263c" stroke="#48d6bb" stroke-width="3"><circle cx="10" cy="22" r="8"/><circle cx="468" cy="22" r="8"/><circle cx="468" cy="133" r="8"/></g>
+   <g fill="#447388"><circle cx="10" cy="77" r="6"/><circle cx="10" cy="133" r="6"/><circle cx="468" cy="77" r="6"/></g>
+  </svg>
+ </section>
+ <section class="signin">
+  <form id="login"><div class="overline">Рабочая панель</div><h2>Вход в Wazuh MSP</h2>
+  <label>Учётная запись Indexer<input name="username" autocomplete="username" required value="admin"></label>
+  <label>Пароль<input name="password" type="password" required autocomplete="current-password" placeholder="Пароль от Wazuh Dashboard" autofocus></label>
+  <div class="error" id="loginerror" role="alert"></div><button class="primary wide">Войти</button>
+  <p class="hint">Сеанс завершится через 15 минут бездействия.</p></form>
+ </section>
+</main>
+<div id="app" hidden>
+ <header><div class="bar">
+  <div class="brand"><img src="/logo.svg" alt="">Wazuh <span>MSP</span></div>
+  <nav><button data-tab="people">Инженеры</button><button data-tab="clients">Клиенты</button><button data-tab="log">Журнал</button><button data-tab="incidents">Инциденты</button></nav>
+  <span class="account">admin</span><button id="logout">Выйти</button>
+ </div></header>
+ <main id="desk">
+  <div class="heading"><h1 id="title"></h1><div class="tools"><span id="status"></span><button id="reload" class="quiet">Обновить</button><button id="add" class="primary"></button></div></div>
+  <div id="message" role="status"></div><section id="content"></section>
+ </main>
+</div>
+<dialog id="dialog" aria-labelledby="question"><form id="decision"><h2 id="question"></h2><div id="summary"></div><div id="modalerror" class="error" role="alert"></div><footer><button type="button" id="back">Отмена</button><button id="confirm" class="primary">Применить</button></footer></form></dialog>
+<noscript>Для работы панели включите JavaScript.</noscript>
+</body></html>
+

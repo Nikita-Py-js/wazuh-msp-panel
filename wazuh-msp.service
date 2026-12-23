@@ -1,0 +1,38 @@
+[Unit]
+Description=Wazuh MSP - local access administration
+After=network.target wazuh-indexer.service wazuh-manager.service
+
+[Service]
+Type=simple
+DynamicUser=yes
+StateDirectory=wazuh-msp
+StateDirectoryMode=0700
+UMask=0077
+WorkingDirectory=/opt/wazuh-msp
+LoadCredential=manager:/etc/wazuh-msp/manager
+Environment=PYTHONPATH=/opt/wazuh-msp/vendor
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/usr/bin/python3 /opt/wazuh-msp/server.py
+Restart=on-failure
+RestartSec=5
+ProtectSystem=strict
+ProtectHome=yes
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectControlGroups=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectClock=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+IPAddressDeny=any
+IPAddressAllow=localhost
+CapabilityBoundingSet=
+RestrictSUIDSGID=yes
+LockPersonality=yes
+LimitCORE=0
+MemoryMax=320M
+
+[Install]
+WantedBy=multi-user.target

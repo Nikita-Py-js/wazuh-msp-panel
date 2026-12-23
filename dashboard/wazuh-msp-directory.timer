@@ -1,0 +1,11 @@
+[Unit]
+Description=Refresh Wazuh MSP group directory
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=2min
+AccuracySec=5s
+Unit=wazuh-msp-directory.service
+
+[Install]
+WantedBy=timers.target
