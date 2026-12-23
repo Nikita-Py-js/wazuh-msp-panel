@@ -42,3 +42,5 @@ curl --fail http://127.0.0.1:18765/ -o /dev/null
 ## Тесты
 
 В отдельном окружении Python установите зависимости из requirements.txt и pytest, затем выполните python -m pytest.
+
+Чтобы сменить HTTPS-порт на 4443, выполните `sudo env MSP_HTTPS_PORT=4443 bash enable-https.sh` в каталоге проекта. Следующий запуск установщика сохранит выбранный порт.
