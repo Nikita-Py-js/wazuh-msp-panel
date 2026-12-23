@@ -16,7 +16,7 @@ function exit(msg=''){
   $('#login').reset(); $('#loginerror').textContent=msg; $('#login input[type=password]').focus();
 }
 async function api(path,obj={}){
-  const r=await fetch('/api/'+path,{method:'POST',headers:{'Content-Type':'application/json','X-MSP':'1',Authorization:'Bearer '+(token||'')},body:JSON.stringify(obj)});
+  const r=await fetch('api/'+path,{method:'POST',headers:{'Content-Type':'application/json','X-MSP':'1',Authorization:'Bearer '+(token||'')},body:JSON.stringify(obj)});
   const answer=await r.json().catch(()=>({error:'Некорректный ответ сервера. Проверьте соединение.'}));
   if(r.status===401 && path!=='login') exit(answer.error);
   if(!r.ok) throw Error(answer.error||'Не удалось выполнить запрос.');

@@ -72,7 +72,7 @@ def reaper():
 def origin():
     if request.host in (f"127.0.0.1:{PORT}", f"localhost:{PORT}"):
         scheme = "http"
-    elif request.host == os.environ.get("MSP_HTTPS_HOST"):
+    elif request.host in (os.environ.get("MSP_HTTPS_HOST"), os.environ.get("MSP_SHARED_HOST")):
         scheme = "https"
     else:
         raise Problem("Неизвестный адрес панели.", 403)
